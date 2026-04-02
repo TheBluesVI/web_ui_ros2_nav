@@ -1,0 +1,82 @@
+/* src/pages/home-page.css */
+
+/* --- TỔNG THỂ TRANG (DASHBOARD LAYOUT) --- */
+.dashboard-container {
+  display: grid;
+  /* Cột trái 320px cố định, Cột phải chiếm phần còn lại */
+  grid-template-columns: 320px 1fr; 
+  gap: 24px;
+  
+  /* Cố định chiều cao bằng đúng màn hình (trừ đi header/padding nếu có) */
+  height: 100vh; 
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--bg-body); /* Đảm bảo đồng bộ với biến ở styles.css */
+  overflow: hidden; /* Chặn cuộn toàn trang */
+}
+
+/* --- CỘT TRÁI (SIDEBAR - CONTROLS & STATUS) --- */
+.dashboard-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  
+  /* Nếu các form quá dài ở màn hình nhỏ, chỉ cho cuộn cột này */
+  overflow-y: auto; 
+  padding-right: 4px; /* Tránh scrollbar đè vào nội dung */
+}
+
+/* Ẩn thanh cuộn mặc định cho đẹp (Tùy chọn) */
+.dashboard-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.dashboard-sidebar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* --- CỘT PHẢI (MAIN - MAP & LIST) --- */
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+  overflow: hidden; /* Ngăn vỡ layout */
+}
+
+/* Box bọc MapView để Map tự động co giãn lấp đầy khoảng trống */
+.dashboard-map-section {
+  flex: 1; /* Cực kỳ quan trọng: Giúp Map chiếm hết không gian còn dư */
+  display: flex;
+  flex-direction: column;
+  min-height: 400px; /* Đảm bảo map không bị ép quá nhỏ */
+}
+
+/* Box bọc StationList */
+.dashboard-list-section {
+  flex-shrink: 0;
+  max-height: 35vh; /* Giới hạn chiều cao List (khoảng 1/3 màn hình) */
+  overflow-y: auto; /* List tự cuộn nếu có quá nhiều Station */
+}
+
+/* --- RESPONSIVE (Cho Mobile / Tablet dọc) --- */
+@media (max-width: 1024px) {
+  .dashboard-container {
+    grid-template-columns: 1fr; /* Gộp thành 1 cột */
+    height: auto; /* Hủy cố định màn hình trên mobile */
+    overflow: visible; 
+  }
+
+  .dashboard-sidebar,
+  .dashboard-main {
+    overflow: visible;
+  }
+
+  .dashboard-map-section {
+    min-height: 50vh; /* Map chiếm nửa màn hình trên mobile */
+  }
+  
+  .dashboard-list-section {
+    max-height: none; /* Hiển thị full list trên mobile */
+  }
+}

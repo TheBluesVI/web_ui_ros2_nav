@@ -1,0 +1,267 @@
+/* =========================
+   DESIGN TOKENS
+========================= */
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+
+  --text: #0f172a;
+  --subtext: #64748b;
+
+  --border: #e5edf5;
+
+  --primary: #3674b5;
+  --primary-hover: #2f669e;
+
+  --success: #16a34a;
+  --success-hover: #15803d;
+
+  --purple: #7c3aed;
+  --purple-hover: #6d28d9;
+
+  --gray: #64748b;
+  --gray-hover: #475569;
+
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+
+  --radius: 14px;
+}
+
+/* =========================
+   GLOBAL
+========================= */
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: linear-gradient(180deg, #f8fafc, #eef2f7);
+  color: var(--text);
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.station-page {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  padding: clamp(16px, 2vw, 28px);
+}
+
+/* =========================
+   CARD
+========================= */
+.station-left,
+.station-right {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--border);
+
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.04),
+    0 12px 30px rgba(0,0,0,0.06);
+}
+
+/* =========================
+   TITLE
+========================= */
+.station-form-title,
+.station-list-title {
+  margin-bottom: 16px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* =========================
+   INPUT
+========================= */
+.input,
+.station-form-select {
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fff;
+  transition: 0.2s;
+}
+
+.input:focus,
+.station-form-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(54,116,181,0.15);
+}
+
+/* =========================
+   BUTTON SYSTEM
+========================= */
+.btn {
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* variants */
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover { background: var(--success-hover); }
+
+.btn-purple { background: var(--purple); color: #fff; }
+.btn-purple:hover { background: var(--purple-hover); }
+
+.btn-gray { background: var(--gray); color: #fff; }
+.btn-gray:hover { background: var(--gray-hover); }
+
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: var(--danger-hover); }
+
+/* =========================
+   FORM
+========================= */
+.station-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.station-form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.station-form-actions .btn {
+  flex: 1;
+}
+
+/* =========================
+   PREVIEW BOX
+========================= */
+.station-preview-box {
+  padding: 12px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  font-size: 14px;
+  color: var(--subtext);
+}
+
+/* =========================
+   TABLE
+========================= */
+.station-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.station-table th {
+  text-align: left;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--subtext);
+  background: #f8fafc;
+}
+
+.station-table td {
+  padding: 14px 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.station-table tr {
+  transition: 0.2s;
+}
+
+.station-table tr:hover {
+  background: #f8fbff;
+}
+
+/* =========================
+   BADGE
+========================= */
+.status-badge-on,
+.status-badge-off {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge-on {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-badge-off {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+/* =========================
+   ACTIVE ROW
+========================= */
+.station-row-active td {
+  background: #eef6ff !important;
+}
+
+/* =========================
+   MODAL
+========================= */
+.station-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.4);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.station-modal {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.station-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.station-modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .station-page {
+    grid-template-columns: 1fr;
+  }
+
+  .station-form-actions,
+  .station-modal-actions {
+    flex-direction: column;
+  }
+}

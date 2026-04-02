@@ -1,0 +1,360 @@
+/* =========================
+   1. DESIGN TOKENS
+========================= */
+:root {
+  /* Colors */
+  --bg-body: #f4f7fb;
+  --bg-card: #ffffff;
+  --bg-panel: #f8fafc;
+
+  /* Text */
+  --text-main: #0f172a;
+  --text-sub: #64748b;
+
+  /* Borders & Dividers */
+  --border-color: #e5edf5;
+
+  /* Theme Colors */
+  --primary: #3674b5;
+  --primary-hover: #2f669e;
+
+  --success: #16a34a;
+  --success-hover: #15803d;
+
+  --purple: #7c3aed;
+  --purple-hover: #6d28d9;
+
+  --gray: #64748b;
+  --gray-hover: #475569;
+
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+
+  /* Radius & Shadows */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.04);
+  --transition: all 0.2s ease-in-out;
+}
+
+/* =========================
+   2. GLOBAL
+========================= */
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-body); /* Đổi sang nền trơn để nổi bật các Card */
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================
+   3. LAYOUT GRID
+========================= */
+.station-page {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  padding: clamp(16px, 3vw, 32px);
+  max-width: 1600px; /* Giới hạn chiều rộng trên màn hình siêu lớn */
+  margin: 0 auto;
+}
+
+/* =========================
+   4. CARDS
+========================= */
+.station-left,
+.station-right {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 24px; /* Tăng padding để không gian thở tốt hơn */
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+/* =========================
+   5. TYPOGRAPHY
+========================= */
+.station-form-title,
+.station-list-title {
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-transform: uppercase; /* Phù hợp style Dashboard */
+  letter-spacing: 0.5px;
+}
+
+/* =========================
+   6. INPUTS & SELECTS
+========================= */
+.input,
+.station-form-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: var(--bg-panel);
+  color: var(--text-main);
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.input:hover,
+.station-form-select:hover {
+  border-color: #cbd5e1;
+}
+
+.input:focus,
+.station-form-select:focus {
+  outline: none;
+  background: var(--bg-card);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(54, 116, 181, 0.15);
+}
+
+/* =========================
+   7. BUTTON SYSTEM (3D Effect)
+========================= */
+.btn {
+  border: none;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Hover nhấc lên nhẹ */
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+/* Nhấn lún xuống */
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Trạng thái khóa (Disabled) */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* -- Các biến thể màu sắc kèm bóng đổ tương ứng -- */
+.btn-primary { 
+  background: var(--primary); color: #fff; 
+  box-shadow: 0 4px 12px rgba(54, 116, 181, 0.25);
+}
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); box-shadow: 0 6px 16px rgba(54, 116, 181, 0.35); }
+
+.btn-success { 
+  background: var(--success); color: #fff;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+}
+.btn-success:hover:not(:disabled) { background: var(--success-hover); box-shadow: 0 6px 16px rgba(22, 163, 74, 0.35); }
+
+.btn-purple { 
+  background: var(--purple); color: #fff;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+}
+.btn-purple:hover:not(:disabled) { background: var(--purple-hover); box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35); }
+
+.btn-gray { 
+  background: var(--gray); color: #fff;
+  box-shadow: 0 4px 12px rgba(100, 116, 139, 0.25);
+}
+.btn-gray:hover:not(:disabled) { background: var(--gray-hover); box-shadow: 0 6px 16px rgba(100, 116, 139, 0.35); }
+
+.btn-danger { 
+  background: var(--danger); color: #fff;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+.btn-danger:hover:not(:disabled) { background: var(--danger-hover); box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35); }
+
+/* =========================
+   8. FORM & ACTIONS
+========================= */
+.station-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.station-form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* =========================
+   9. PREVIEW BOX
+========================= */
+.station-preview-box {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  font-size: 14px;
+  color: var(--text-sub);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.station-preview-box b {
+  color: var(--text-main);
+  margin-right: 4px;
+}
+
+/* =========================
+   10. DATA TABLE
+========================= */
+.station-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.station-table th {
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-sub);
+  background: var(--bg-panel);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.station-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+.station-table tr {
+  transition: var(--transition);
+  background: var(--bg-card);
+}
+
+.station-table tbody tr:hover {
+  background: var(--bg-panel);
+}
+
+/* =========================
+   11. BADGES
+========================= */
+.status-badge-on,
+.status-badge-off {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.status-badge-on {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-badge-off {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* =========================
+   12. ACTIVE ROW (Đang chạy)
+========================= */
+.station-row-active td {
+  background: #f0fdf4 !important;
+  color: #166534;
+}
+
+/* =========================
+   13. MODAL OVERLAY
+========================= */
+.station-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px); /* Hiệu ứng kính mờ */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.station-modal {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: modalFadeIn 0.2s ease-out forwards;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.station-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.station-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.station-modal-actions .btn {
+  flex: 1;
+}
+
+/* =========================
+   14. RESPONSIVE
+========================= */
+@media (max-width: 1024px) {
+  .station-page {
+    grid-template-columns: 280px 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .station-page {
+    grid-template-columns: 1fr; /* Chuyển thành 1 cột trên Mobile/Tablet dọc */
+  }
+
+  .station-form-actions {
+    grid-template-columns: 1fr; /* Nút xếp dọc trên màn hình nhỏ */
+  }
+  
+  .station-table-wrapper {
+    overflow-x: auto; /* Bảng cuộn ngang trên mobile */
+  }
+}

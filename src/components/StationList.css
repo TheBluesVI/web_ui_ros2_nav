@@ -1,0 +1,130 @@
+/* src/components/StationList.css */
+
+/* --- Khung bao ngoài của bảng --- */
+.station-table-wrapper {
+  overflow-x: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--radius-md);
+  /* Bóng đổ cực nhẹ để bảng nổi lên một chút */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); 
+}
+
+/* --- Bảng chính --- */
+.station-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap; /* Tránh rớt dòng chữ làm hỏng layout */
+}
+
+/* --- Tiêu đề cột (Header) --- */
+.station-table th {
+  background: var(--bg-body); /* Nền hơi xám tách biệt với dữ liệu */
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 14px 16px;
+  border-bottom: 2px solid var(--border-color-light); /* Viền dưới đậm hơn chút để chia cắt */
+  text-align: left;
+}
+
+/* --- Ô Dữ liệu (Cells) --- */
+.station-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color-light);
+  color: var(--text-main);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+/* Xóa viền của hàng cuối cùng để không bị lẹm vào border của wrapper */
+.station-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* --- Hiệu ứng tương tác trên Hàng (Row) --- */
+.station-table tbody tr {
+  transition: var(--transition);
+  background: var(--bg-card);
+}
+
+.station-table tbody tr:hover {
+  background: var(--bg-body); /* Sáng lên nhẹ khi lướt chuột */
+}
+
+/* Hàng đang được chọn hoặc Robot đang chạy tới (Active Row) */
+.station-table tbody tr.active-row {
+  background: #f0fdf4; /* Xanh mint cực nhạt */
+}
+.station-table tbody tr.active-row td {
+  color: #166534;
+}
+
+/* --- Status Badges (Nhãn Trạng Thái) --- */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px; /* Bo tròn hoàn toàn thành hình viên thuốc */
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-running {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* --- Nút Hành Động (Delete / Actions) --- */
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #fee2e2;
+  color: var(--danger);
+  transition: var(--transition);
+}
+
+.action-btn:hover {
+  background: var(--danger);
+  color: white; /* Đảo màu nổi bật khi hover để cảnh báo thao tác xóa */
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25);
+}
+
+.action-btn:active {
+  transform: translateY(0);
+}
+
+/* --- Trạng thái Bảng trống (Empty State) --- */
+.empty-table-state {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-sub);
+  font-size: 14px;
+  font-style: italic;
+}

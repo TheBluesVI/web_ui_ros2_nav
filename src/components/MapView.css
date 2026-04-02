@@ -1,0 +1,120 @@
+/* src/components/MapView.css */
+
+/* --- Khung bao ngoài (Card Viewport) --- */
+.map-container {
+  flex: 1;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-color-light);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Thanh tiêu đề của Map --- */
+.map-header {
+  padding: 16px 24px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10; /* Đảm bảo header luôn nổi trên map */
+}
+
+.map-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+/* --- Khu vực vẽ bản đồ (Canvas/Grid) --- */
+.map-canvas-wrapper {
+  flex: 1;
+  background-color: #f0f4f8; /* Xám xanh cực nhạt */
+  /* Tạo họa tiết lưới chấm bi chuẩn kỹ thuật */
+  background-image: radial-gradient(#94a3b8 1.5px, transparent 1.5px);
+  background-size: 24px 24px; /* Khoảng cách giữa các chấm */
+  background-position: center center;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: grab;
+  
+  /* Đổ bóng bên trong tạo cảm giác lõm (màn hình chìm) */
+  box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.05);
+  overflow: hidden; /* Chặn canvas văng ra ngoài */
+}
+
+/* Đổi con trỏ chuột khi đang giữ và kéo bản đồ */
+.map-canvas-wrapper:active {
+  cursor: grabbing;
+}
+
+/* Định dạng cho thẻ canvas bên trong (nếu có) */
+.map-canvas-wrapper canvas {
+  z-index: 1;
+  /* Thêm transition nếu bạn có làm tính năng smooth zoom */
+  transition: transform 0.1s ease-out; 
+}
+
+/* --- Nhóm Nút điều khiển nổi (Floating Controls) --- */
+.map-controls {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 20;
+}
+
+/* Nút bấm Zoom In/Out, Recenter */
+.map-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color-light);
+  color: var(--text-sub);
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  /* Bóng đổ lan tỏa tạo độ nổi 3D */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: var(--transition);
+}
+
+/* Hiệu ứng di chuột vào nút */
+.map-btn:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(54, 116, 181, 0.3);
+}
+
+/* Hiệu ứng nhấn nút */
+.map-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(54, 116, 181, 0.2);
+}
+
+/* Đường kẻ phân cách giữa nhóm nút Zoom và nhóm nút khác (nếu có) */
+.map-controls-divider {
+  width: 24px;
+  height: 2px;
+  background: var(--border-color-light);
+  margin: 0 auto;
+  border-radius: 2px;
+}

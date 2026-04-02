@@ -1,0 +1,135 @@
+/* src/components/RobotStatusCard.css */
+
+/* --- 0. TỔNG THỂ BAO QUANH CARD --- */
+.status-card-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- 1. HEADER & TRẠNG THÁI KẾT NỐI --- */
+.status-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color-light);
+  padding-bottom: 12px;
+}
+
+.status-title {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text-main);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.status-indicator.online {
+  color: var(--success);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--text-sub);
+}
+
+.dot.online {
+  background-color: var(--success);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+}
+
+/* --- 2. TỌA ĐỘ (POSITION GRID) --- */
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.telemetry-item {
+  background: var(--bg-panel);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color-light);
+}
+
+.telemetry-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-sub);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.telemetry-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  font-family: monospace; /* Dùng font monospace cho số để không bị giật khi số thay đổi */
+}
+
+/* --- 3. VẬN TỐC (SPEEDOMETER BARS) --- */
+.speedometer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.speed-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.speed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.speed-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-sub);
+  text-transform: uppercase;
+}
+
+.speed-value {
+  font-size: 13px;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.speed-value.linear { color: var(--primary); }
+.speed-value.angular { color: var(--purple); }
+
+.speed-track {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-panel);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid var(--border-color-light);
+}
+
+.speed-fill {
+  height: 100%;
+  transition: width 0.15s ease-out; /* Hiệu ứng thanh chạy mượt mà */
+}
+
+.speed-fill.linear { background: var(--primary); }
+.speed-fill.angular { background: var(--purple); }
