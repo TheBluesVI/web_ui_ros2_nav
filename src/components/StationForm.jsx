@@ -1,7 +1,8 @@
 import "./StationForm.css";
 import { useEffect, useMemo, useState } from "react";
 import { useStations } from "../context/StationsContext";
-import { sendGoalPose } from "../hooks/rosNav";
+// Import đầy đủ các hàm từ rosNav, bao gồm cả stopNavigation
+import { sendGoalPose, waitForNavDone, stopNavigation } from "../hooks/rosNav"; 
 
 export default function StationForm() {
   const {
@@ -76,16 +77,28 @@ export default function StationForm() {
     if (!current) return alert("Chưa có station");
 
     try {
+      // Bắn lệnh chạy xe
       sendGoalPose({
         position: current.position,
         frameId: "map",
         orientation: { x: 0, y: 0, z: 0, w: 1 },
       });
 
-      await goStation({ name: current.name });
-      alert(`Go → ${name}`);
+      // Chờ xe báo tới đích (nếu ở sẵn đích sẽ pass qua ngay lập tức)
+      await Promise.all([
+        goStation({ name: current.name }), 
+        waitForNavDone(30000) // Đợi tối đa 30s để xe chạy
+      ]);
+
+      alert(`Đã hoàn thành di chuyển đến: ${name}`);
     } catch (err) {
-      alert("Go lỗi");
+      console.error("Lỗi khi Go:", err);
+      // Bắt lỗi nếu người dùng bấm nút E-Stop
+      if (err.message === "Navigation reset") {
+        console.log("Đã hủy lệnh Go do kích hoạt E-Stop");
+      } else {
+        alert("Lệnh di chuyển bị gián đoạn, lỗi hoặc quá thời gian!");
+      }
     }
   };
 
@@ -95,8 +108,13 @@ export default function StationForm() {
     try {
       await runAutoStations();
       alert("Auto xong");
-    } catch {
-      alert("Auto lỗi");
+    } catch (err) {
+      // Bắt lỗi nếu người dùng bấm nút E-Stop
+      if (err.message === "Navigation reset") {
+        console.log("Tiến trình Auto đã bị dừng do kích hoạt E-Stop");
+      } else {
+        alert("Auto lỗi");
+      }
     }
   };
 
@@ -109,10 +127,22 @@ export default function StationForm() {
     }
   };
 
+  // Hàm xử lý khi bấm nút Emergency Stop
+  const handleStop = async () => {
+    stopNavigation();
+    alert("🛑 ĐÃ KÍCH HOẠT DỪNG KHẨN CẤP (E-STOP)!");
+    
+    try {
+      await resetStatus();
+    } catch (error) {
+      console.error("Không thể reset status sau E-Stop:", error);
+    }
+  };
+
   return (
     <>
       {/* CARD CHÍNH */}
-      <div className="card"> {/* Dùng class .card toàn cục nếu có, hoặc để div thường nếu bao ngoài đã có card */}
+      <div className="card">
         <div style={{ marginBottom: '20px', borderBottom: '1px solid var(--border-color-light)', paddingBottom: '12px' }}>
           <h2 style={{ margin: 0, fontSize: '18px', color: 'var(--text-main)' }}>Station Control</h2>
         </div>
@@ -139,7 +169,7 @@ export default function StationForm() {
           </div>
 
           {/* PREVIEW BOX */}
-          <div style={{ background: 'var(--bg-body)', padding: '16px', borderRadius: 'var(--radius-sm)', fontSize: '14px', border: '1px solid var(--border-color-light)' }}>
+          <div style={{ background: 'var(--bg-body)', padding: '16px', borderRadius: 'var(--radius-sm)', fontSize: '14px', border: '1px solid var(--border-color-light)', marginBottom: '12px' }}>
             <div style={{ marginBottom: '8px' }}><b>Station:</b> {name || "—"}</div>
             <div style={{ marginBottom: '8px' }}>
               <b>Status:</b> <span style={{ color: currentStation?.status === 'Success' ? 'var(--success)' : 'inherit' }}>{currentStation?.status || "—"}</span>
@@ -148,7 +178,7 @@ export default function StationForm() {
           </div>
 
           {/* ACTIONS */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
             <button className="btn-submit" onClick={openEditor} style={{ marginTop: 0 }}>
               Set Point
             </button>
@@ -177,6 +207,24 @@ export default function StationForm() {
               Reset
             </button>
           </div>
+
+          {/* NÚT E-STOP */}
+          <button 
+            className="btn-submit" 
+            onClick={handleStop} 
+            style={{ 
+              width: '100%', 
+              marginTop: 0, 
+              background: '#ef4444', 
+              color: 'white',
+              fontWeight: 'bold',
+              fontSize: '16px',
+              padding: '12px',
+              boxShadow: '0 4px 12px rgba(239, 68, 68, 0.4)' 
+            }}
+          >
+            🛑 EMERGENCY STOP
+          </button>
         </div>
       </div>
 

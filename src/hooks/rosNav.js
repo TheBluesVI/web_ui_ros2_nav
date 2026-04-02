@@ -148,7 +148,7 @@ function subscribeNavStatusTopic() {
     op: "subscribe",
     topic: NAV_STATUS_TOPIC,
     type: "action_msgs/msg/GoalStatusArray",
-    throttle_rate: 200,
+    // Đã xóa throttle_rate: 200 ở đây để không bị miss gói tin SUCCEEDED
   }));
 
   isNavStatusSubscribed = true;
@@ -185,6 +185,9 @@ export function sendGoalPose({
     throw new Error("Rosbridge not connected");
   }
 
+  // THÊM MỚI: Reset lại các pending cũ trước khi cấp lệnh mới
+  resetPendingNav();
+
   advertiseGoalTopic();
 
   const { x, y } = parsePosition(position);
@@ -218,4 +221,29 @@ export async function runWaypointList(waypoints) {
 export function addNavStatusListener(callback) {
   statusListeners.add(callback);
   return () => { statusListeners.delete(callback); };
+}
+
+// ----------------- EMERGENCY STOP -----------------
+
+export function stopNavigation() {
+  if (!rosSocket || rosSocket.readyState !== WebSocket.OPEN) return;
+
+  // 1. Gửi lệnh Hủy (Cancel All Goals) xuống ROS 2 Action Server
+  rosSocket.send(JSON.stringify({
+    op: "call_service",
+    service: "/navigate_to_pose/_action/cancel_goal",
+    type: "action_msgs/srv/CancelGoal",
+    args: {
+      goal_info: {
+        goal_id: {
+          // Mảng 16 số 0 đại diện cho lệnh "Hủy toàn bộ các mục tiêu đang chạy"
+          uuid: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 
+        }
+      }
+    }
+  }));
+
+  // 2. Ép các Promise đang waitForNavDone() trên giao diện văng ra lỗi 
+  // để vòng lặp dừng lại ngay lập tức
+  resetPendingNav();
 }

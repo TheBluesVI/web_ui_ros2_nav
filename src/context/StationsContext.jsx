@@ -1,4 +1,4 @@
-// StationsContext.jsx
+// src/context/StationsContext.jsx
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import {
   fetchStations,
@@ -13,7 +13,6 @@ import {
   addNavStatusListener,
   connectRosbridge,
   waitForNavDone,
-  resetPendingNav,
 } from "../hooks/rosNav";
 
 const StationsContext = createContext(null);
@@ -142,18 +141,17 @@ export function StationsProvider({ children }) {
         currentStationRef.current = activeStation.name;
         setCurrentStation(activeStation.name);
 
-        resetPendingNav();
-        const navDonePromise = waitForNavDone(15000);
-
+        // 1. GỬI LỆNH TỌA ĐỘ TRƯỚC (hàm sendGoalPose đã tự xử lý dọn dẹp biến chờ)
         sendGoalPose({
           position: activeStation.position,
           frameId: "map",
           orientation: { x: 0, y: 0, z: 0, w: 1 },
         });
 
+        // 2. CHỜ PHẢN HỒI SAU (rất an toàn, bắt được cả những phản hồi siêu nhanh)
         const [updatedList] = await Promise.all([
           goStation({ name: activeStation.name }),
-          navDonePromise,
+          waitForNavDone(15000),
         ]);
 
         setStations((prev) => mergeByPrevOrder(prev, updatedList));
